@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dante</title><meta name="description" content="My projects, and notes on what I'm learning."><meta property="og:title" content="Dante"><meta property="og:description" content="My projects, and notes on what I'm learning."><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/_astro/Page.CCRQw9Zk.css"></head><body><main><h1>Dante</h1><p>DevOps engineer<br><a href="https://github.com/dante-e">github.com/dante-e</a></p><p>I went to school for electrical engineering and ended up liking software way more. I did testing and automation for a while, and I've been in DevOps for about a year now. Lately I've been getting into agents and machine learning, mostly because I think they're really cool. This is where I put the stuff I make, and some notes on whatever I'm working on.</p><div class="rule" data-draws="commits" role="img" aria-label="Every commit I've made to these projects" tabindex="0"><hr><canvas></canvas><p aria-hidden="true"></p></div><h2>Projects</h2><ul><li><a href="/projects/input-kit" data-link="mask">Input Kit</a>. <span class="about">Hides the sensitive bits of your logs before you paste them into an AI, then puts them back in the reply.</span> <span class="links"><span class="opens"><i>[</i><a href="https://d-e.dev/input-kit/">open</a><i>]</i></span> <span class="code"><i>[</i><a href="https://github.com/dante-e/input-kit">code</a><i>]</i></span></span></li><li><a href="/projects/json-grid" data-link="table">JSON Grid</a>. <span class="about">Turns JSON and XML into tables you can search.</span> <span class="links"><span class="opens"><i>[</i><a href="https://www.jsongrid.dev/">open</a><i>]</i></span> <span class="code"><i>[</i><a href="https://github.com/dante-e/json-grid">code</a><i>]</i></span></span></li><li><a href="/projects/sre-agent-evals" data-link="break">SRE Agent Evals</a>. <span class="about">Breaks a small Kubernetes cluster on purpose, then checks whether a coding agent really fixed it.</span> <span class="links"> <span class="code"><i>[</i><a href="https://github.com/dante-e/sre-agent-evals">code</a><i>]</i></span></span></li></ul><div class="rule" data-draws="curve" role="img" aria-label="How often the Input Kit model was wrong as it trained" tabindex="0"><hr><canvas></canvas><p aria-hidden="true"></p></div><h2 class="notes">Notes</h2><aside class="sheets" aria-label="Notes" style="--last: 2"><article class="sheet" data-id="do-we-hide-rose" data-after="rose" style="--i: 0; --across: 0"><span class="latest">latest</span><time datetime="2026-12-23">December 23, 2026</time><h2><a href="/writing/do-we-hide-rose" draggable="false">Do we hide Rose?</a></h2><p>This afternoon I read a whole paper, and when I was done, pretty much all I could remember was a diagram. It was red and yellow.</p><p>The paper is RedactionBench. It tests how well AI models can find personal information in a document and hide it, which is really close to what Input Kit does (it hides private values before you paste something into an AI). So you&#39;d think more of it would have stuck.</p><p>Here&#39;s everything I had. Red was for things that always need to be hidden. Yellow was the context around them, I think. And most of the models were worse than people. My honest reaction was: okay, they did this, and it doesn&#39;t really apply to what I&#39;m doing.</p><p>Then I talked it through with my agent, and it turned out I had the yellow part wrong, and that was the part that mattered.</p></article><article class="sheet" data-id="rose" style="--i: 1; --across: 1"><time datetime="2026-12-22">December 22, 2026</time><h2><a href="/writing/rose" draggable="false">Is Rose a person or a flower?</a></h2><p>Input Kit hides private values before you paste something into an AI. Here are two it might see:</p><p>The first one should be hidden. The second is a flower, or maybe a paint colour. The value is the same and so is the field, so a rule that only looks at name can&#39;t get both right. The answer is one level up.</p><p>Reading one level up sounds easy, and it kind of was. But the thing doing the reading is a tiny machine learning model that runs inside the page, and that&#39;s the part I wanted to write about: why it&#39;s the kind of model it is, and how it actually works.</p><p>Input Kit already had rules, and they&#39;re good at anything with an obvious shape, like an email address or DB_PASSWORD=. They&#39;re useless for acctRef=92a8f1b77, because you have to know that an &quot;acctRef&quot; is probably an account reference. I wrote down ten values like that and the rules missed all ten.</p></article><article class="sheet" data-id="one-step-over" style="--i: 2; --across: 0.3"><time datetime="2026-12-20">December 20, 2026</time><h2><a href="/writing/one-step-over" draggable="false">One step over</a></h2><p>A lot of the time now, making something starts with me pressing record and talking. I say what I want, kind of badly, and an agent works out what I meant. I think that&#39;s really cool, but it&#39;s also so easy that using them isn&#39;t the interesting part to me anymore.</p><p>I&#39;m more curious about what&#39;s going on inside, and about how you can tell if one of them got something right.</p><p>That&#39;s kind of what my projects have turned into. Input Kit has a tiny model in it, and I started with a type I could follow step by step because I wanted to actually understand it. The Kubernetes lab breaks something on purpose and then checks if the agent really fixed it.</p><p>I didn&#39;t plan on ending up here. I went from electrical engineering to software, then testing, then DevOps, mostly by getting curious about whatever was one step over from what I was doing. Right now it&#39;s this.</p></article></aside><script>
+    (() => {
+      const pile = document.querySelector('.sheets');
+      const sheets = [...pile.querySelectorAll('.sheet')];
+      const beside = innerWidth >= 960;
+      let spots = {};
+      try {
+        // A refresh shuffles them. Coming back from a note doesn't.
+        if (beside && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+          sessionStorage.removeItem('spots');
+          sessionStorage.removeItem('sheets');
+        }
+        spots = JSON.parse(sessionStorage.getItem('spots')) ?? {};
+      } catch {}
+
+      if (!sheets.every((sheet) => spots[sheet.dataset.id])) {
+        const size = 216;
+        const wide = Math.min((beside ? innerWidth : 1280) - 750, 820) - size;
+        const high = (beside ? innerHeight : 800) - size - 48;
+        const titles = sheets.map((sheet) => {
+          const title = sheet.querySelector('h2');
+          return title.offsetTop + title.offsetHeight + 6;
+        });
+        const ties = sheets
+          .map((sheet, i) => [i, sheets.findIndex((other) => other.dataset.id === sheet.dataset.after)])
+          .filter(([, before]) => before >= 0);
+        // The first try where every title can be read and nothing is buried, and tied notes
+        // lie close with some thread showing, or the closest to it.
+        let least = Infinity;
+        for (let n = 0; n < 3000 && least > 0; n++) {
+          // The latest note comes first, and stays above the others.
+          const tries = sheets.map((_, i) => [Math.random(), i ? 0.15 + 0.85 * Math.random() : 0.06 * Math.random()]);
+          let bad = 0;
+          tries.forEach(([x, y], top) => {
+            for (let under = 0; under < top; under++) {
+              const across = Math.max(0, size - Math.abs(x - tries[under][0]) * wide);
+              const down = (y - tries[under][1]) * high; // how far below the other's top edge
+              const shared = across * Math.max(0, size - Math.abs(down));
+              if (shared && down > -size && down < titles[under]) bad += 1 + (titles[under] - down) / size;
+              bad += Math.max(0, shared / size ** 2 - 0.3);
+            }
+          });
+          for (const [i, j] of ties) {
+            const dx = Math.abs(tries[i][0] - tries[j][0]) * Math.max(0, wide);
+            const dy = Math.abs(tries[i][1] - tries[j][1]) * high;
+            const gap = Math.max(dx, dy) - size;
+            bad += (4 * Math.max(0, 40 - gap, gap - 90)) / size + Math.max(0, Math.min(dx, dy) / size - 0.7);
+            // Nothing else lies on the thread.
+            tries.forEach(([x, y], k) => {
+              if (k === i || k === j) return;
+              const across = Math.abs(x - (tries[i][0] + tries[j][0]) / 2) * wide;
+              const down = Math.abs(y - (tries[i][1] + tries[j][1]) / 2) * high;
+              bad += Math.max(0, 1 - Math.max(across, down) / (size / 2 + 20));
+            });
+          }
+          if (bad >= least) continue;
+          least = bad;
+          sheets.forEach((sheet, i) => (spots[sheet.dataset.id] = tries[i]));
+        }
+        try {
+          sessionStorage.setItem('spots', JSON.stringify(spots));
+        } catch {}
+      }
+      for (const sheet of sheets) {
+        const [x, y] = spots[sheet.dataset.id];
+        sheet.style.setProperty('--x', x.toFixed(3));
+        sheet.style.setProperty('--y', y.toFixed(3));
+      }
+    })();
+  </script></main><footer><p>Last modified December 25, 2026.<span id="seconds" hidden> Up for <span></span>.</span></p></footer><script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.CmFqqNI_.js"></script></body></html>
