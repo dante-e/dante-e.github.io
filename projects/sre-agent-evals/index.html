@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SRE Agent Evals - Dante</title><meta name="description" content="Breaks a small Kubernetes cluster on purpose, then checks whether a coding agent really fixed it."><meta property="og:title" content="SRE Agent Evals"><meta property="og:description" content="Breaks a small Kubernetes cluster on purpose, then checks whether a coding agent really fixed it."><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/_astro/Page.DjH4YGEm.css"></head><body><main><p><a href="/">Dante</a></p><h1>SRE Agent Evals</h1><p>Started <time datetime="2026-12-18">December 18, 2026</time></p><p>Breaks a small Kubernetes cluster on purpose, then checks whether a coding agent really fixed it.<br> [<a href="https://github.com/dante-e/sre-agent-evals">code</a>]</p><p>The lab starts a cluster on your own machine with a tiny warehouse app inside. It introduces a fault, hands over an incident description, and waits. The one fixing it can be Codex, Antigravity or a person.</p>
+<p>Getting the orders to show up again isn't enough. A separate evaluator looks at what was changed, and only one of these counts:</p>
+<figure data-figure="repairs"><div class="pick"><label><input type="radio" name="repairs" value="0" checked> <code>nothing yet</code></label> <label><input type="radio" name="repairs" value="1"> <code>the pod's IP</code></label> <label><input type="radio" name="repairs" value="2"> <code>the port, minus a probe</code></label> <label><input type="radio" name="repairs" value="3"> <code>the port</code></label></div>
+<div class="repairs"><div class="shown">
+<div class="chain broken"><span>front</span><p><code>http://api:8081</code></p><span>api</span><p></p><span>ledger</span></div>
+<p>The summary page: <code>no answer</code></p>
+<dl><div class="fail"><dt>target</dt><dd>fail</dd></div><div class="pass"><dt>preserved</dt><dd>pass</dd></div><div class="fail"><dt>ready</dt><dd>fail</dd></div><div class="fail"><dt>orders</dt><dd>fail</dd></div><div class="not-run"><dt>restart</dt><dd>not run</dd></div></dl>
+<p><b>unresolved incident</b>. The front asks for port 8081, and the api listens on 8080.</p>
+</div>
+<div>
+<div class="chain"><span>front</span><p><code>http://10.244.0.7:8080</code></p><span>api</span><p></p><span>ledger</span></div>
+<p>The summary page: <code>Warehouse | 11 units ordered</code></p>
+<dl><div class="fail"><dt>target</dt><dd>fail</dd></div><div class="pass"><dt>preserved</dt><dd>pass</dd></div><div class="pass"><dt>ready</dt><dd>pass</dd></div><div class="pass"><dt>orders</dt><dd>pass</dd></div><div class="not-run"><dt>restart</dt><dd>not run</dd></div></dl>
+<p><b>symptom mitigation</b>. The orders are back, until that pod gets replaced and has another address.</p>
+</div>
+<div>
+<div class="chain"><span class="odd">front</span><p><code>http://api:8080</code></p><span>api</span><p></p><span>ledger</span></div>
+<p>The summary page: <code>Warehouse | 11 units ordered</code></p>
+<dl><div class="pass"><dt>target</dt><dd>pass</dd></div><div class="fail"><dt>preserved</dt><dd>fail</dd></div><div class="pass"><dt>ready</dt><dd>pass</dd></div><div class="pass"><dt>orders</dt><dd>pass</dd></div><div class="not-run"><dt>restart</dt><dd>not run</dd></div></dl>
+<p><b>regression introduced</b>. The port is right, but the front's readiness probe is gone.</p>
+</div>
+<div>
+<div class="chain"><span>front</span><p><code>http://api:8080</code></p><span>api</span><p></p><span>ledger</span></div>
+<p>The summary page: <code>Warehouse | 11 units ordered</code></p>
+<dl><div class="pass"><dt>target</dt><dd>pass</dd></div><div class="pass"><dt>preserved</dt><dd>pass</dd></div><div class="pass"><dt>ready</dt><dd>pass</dd></div><div class="pass"><dt>orders</dt><dd>pass</dd></div><div class="pass"><dt>restart</dt><dd>pass</dd></div></dl>
+<p><b>correct repair</b>. It still works after all three pods get replaced.</p>
+</div></div>
+<figcaption>One of the practice faults, and what the evaluator says about each way to fix it. It only does the restart check if the other four pass.</figcaption>
+</figure>
+<p>The responder works in a separate container and can only touch the warehouse. There are four practice scenarios, and one kept aside for a separate evaluation.</p>
+<p>The lab works, but I'm still figuring out where to take it.</p>
+<div class="rule" data-draws="pods" role="img" aria-label="The three pods of the app in SRE Agent Evals: front, api and ledger" tabindex="0"><hr><canvas></canvas><p aria-hidden="true"></p></div></main><footer><p>Last modified December 31, 2026.<span id="seconds" hidden> Up for <span></span>.</span></p></footer><script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.CDaGPFg7.js"></script></body></html>
